@@ -1,0 +1,45 @@
+LATEX FOR YOUR LIBRARY: PASTE-READY BLOCKS (PLAIN TEXT)
+Made by the Bibby AI team. Free to reuse, no attribution required.
+For a rich-text box that will not accept HTML: paste one block, then re-link the URLs.
+
+
+BLOCK 1: GETTING STARTED WITH LATEX
+
+LaTeX is a free typesetting system used across the sciences for theses, journal articles and any document with heavy maths or citations. You write in plain text and compile to a PDF.
+
+- Learn LaTeX in 30 minutes (start here): https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes
+- Overleaf documentation: https://www.overleaf.com/learn
+- The LaTeX Wikibook: https://en.wikibooks.org/wiki/LaTeX
+- TeX Stack Exchange: https://tex.stackexchange.com/
+
+
+BLOCK 2: FREE LATEX TOOLS, NO ACCOUNT NEEDED
+
+These run in the browser, need no sign-up, and nothing is uploaded to a server.
+
+- BibTeX validator: https://bibby-ai-team.github.io/bibtex-validator/
+- DOI to BibTeX: https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html
+- LaTeX table generator: https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html
+- BibTeX to CSV: https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html
+
+These four tools are made by the Bibby AI team and are free to use.
+
+
+BLOCK 3: THESIS AND DISSERTATION FORMATTING IN LATEX
+
+If your graduate school publishes a format handbook, check whether a LaTeX template already exists for it before formatting by hand. A template enforces margins, caption styles and page numbering for you.
+
+- Overleaf template gallery (search your institution's name): https://www.overleaf.com/latex/templates
+- CTAN, the archive of LaTeX packages and classes: https://ctan.org/
+- Overleaf documentation: https://www.overleaf.com/learn
+
+
+BLOCK 4: WORKSHOP ANNOUNCEMENT
+
+Workshop: your first LaTeX document
+
+When: [date, time]   Where: [room or online link]   Bring: a laptop, or use one of ours.
+
+A 90-minute hands-on session. You will write and compile a real document, add a table, an equation and a reference list, and leave with a template and a one-page handout. No experience needed, nothing to install.
+
+Free. Sign up: [sign-up link]
