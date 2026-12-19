@@ -3,49 +3,197 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>University LaTeX packs for librarians</title>
-<meta name="description" content="Paste-ready LaTeX guide sections for individual universities, each linking that library's own guide, plus the general librarian kit.">
+<title>LaTeX packs for universities worldwide | Bibby AI team</title>
+<meta name="description" content="A paste-ready LaTeX section for your library guide, for 26,000+ universities in 214 countries. Search by institution or country, open your pack, copy it.">
 <link rel="stylesheet" href="../assets/style.css">
+<style>
+ .controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:18px 0 8px}
+ .controls input,.controls select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+ .stats{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0 0;font-size:15px;color:var(--muted)}
+ .stats b{color:var(--ink);font-size:17px}
+ ul.list{list-style:none;padding:0;margin:12px 0 0}
+ ul.list li{border-bottom:1px solid var(--line);padding:10px 2px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+ ul.list li a.name{font-weight:600;text-decoration:none}
+ .meta{color:var(--muted);font-size:14px}
+ .rank{font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:4px;padding:2px 7px}
+ .more{margin:22px 0}
+ #detail{border:1px solid var(--line);border-radius:8px;padding:18px;margin:20px 0;background:var(--soft)}
+ #detail h2{margin-top:0}
+ @media (max-width:720px){.controls{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <p class="eyebrow">Paste-ready pack</p>
-    <h1>University packs</h1>
-    <p class="lead">A paste-ready section for a specific university's own LaTeX or thesis guide, with a workshop announcement written for that library.</p>
+<header class="top"><div class="wrap">
+  <p class="eyebrow">World directory</p>
+  <h1>LaTeX packs for universities worldwide</h1>
+  <p class="lead">A paste-ready section for your library guide, for every institution in the Research Organization Registry. Search for yours, open the pack, copy it into your guide.</p>
+  <div class="stats">
+    <span><b id="s-inst">–</b> institutions</span>
+    <span><b id="s-ctry">–</b> countries</span>
+    <span><b id="s-rank">–</b> with a published world rank</span>
   </div>
-</header>
+</div></header>
 <main class="wrap">
-<section>
-  <h2>University packs</h2>
-  <p>Each pack is one page: a paste-ready section for that university's own LaTeX or thesis guide, plus a workshop announcement written for that library. Each pack was built only after that library's own guide was loaded and confirmed live; the guide itself is not linked here or in the blocks, because the librarian already has it. Universities with no LaTeX guide and no thesis formatting page are not listed, rather than given a page that points nowhere.</p>
-  <table>
-    <thead><tr><th>University</th><th>Library</th></tr></thead>
-    <tbody>
-      <tr><td><a href="uchicago.html">University of Chicago</a></td><td></td></tr>
-      <tr><td><a href="penn.html">University of Pennsylvania</a></td><td>Penn Libraries</td></tr>
-      <tr><td><a href="cornell.html">Cornell University</a></td><td></td></tr>
-      <tr><td><a href="yale.html">Yale University</a></td><td>Yale University Library</td></tr>
-      <tr><td><a href="purdue.html">Purdue University</a></td><td>Purdue University Libraries</td></tr>
-      <tr><td><a href="berkeley.html">University of California, Berkeley</a></td><td></td></tr>
-      <tr><td><a href="notre-dame.html">University of Notre Dame</a></td><td></td></tr>
-      <tr><td><a href="wisconsin.html">University of Wisconsin-Madison</a></td><td></td></tr>
-    </tbody>
-  </table>
-  <p class="small">8 universities so far. New packs are added as more guides are verified.</p>
-</section>
-<section>
-  <h2>One download</h2>
-  <p>The universities zip contains every pack on this page plus the general kit: the workshop kit, the templates, the paste-ready general blocks and the README.</p>
-  <p><a href="https://bibby-ai-team.github.io/latex-for-librarians/latex-for-librarians-universities.zip">Download all university packs and the general kit (zip)</a></p>
-</section>
-</main>
-<footer>
-  <div class="wrap">
-    <p>Made by the Bibby AI team. Free to reuse. Last updated: 19 December 2026.
-    <a href="https://bibby-ai-team.github.io/latex-for-librarians/universities/">All university packs</a> &middot;
-    <a href="https://bibby-ai-team.github.io/latex-for-librarians/">The general kit</a>.</p>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search by institution name" aria-label="Search by institution name" autocomplete="off">
+    <select id="country" aria-label="Filter by country"><option value="">All countries</option></select>
+    <select id="sort" aria-label="Sort">
+      <option value="rank">Sort: world rank</option>
+      <option value="az">Sort: A to Z</option>
+      <option value="country">Sort: country</option>
+    </select>
   </div>
-</footer>
+  <p class="small" id="status" aria-live="polite"></p>
+  <div id="detail" hidden></div>
+  <ul class="list" id="list"></ul>
+  <div class="more"><button class="copy" id="more" hidden>Show more</button></div>
+  <p class="small">Ranking: <span id="rank-src">CWUR 2025</span>, shown only where a record could be matched to it. Everything else is listed alphabetically within its country with no rank. Names, countries and homepages come from the Research Organization Registry; an institution whose record had no readable country or homepage was left out rather than guessed.</p>
+  <p class="small">Hand-built packs for specific libraries (kept at their own URLs): <a href="uchicago.html">University of Chicago</a>, <a href="penn.html">Penn</a>, <a href="cornell.html">Cornell</a>, <a href="yale.html">Yale</a>, <a href="purdue.html">Purdue</a>, <a href="berkeley.html">UC Berkeley</a>, <a href="notre-dame.html">Notre Dame</a>, <a href="wisconsin.html">Wisconsin-Madison</a>.</p>
+  <p class="small"><a href="../">The general kit</a> &middot; <a href="../workshop.html">Workshop kit</a> &middot; last updated 19 December 2026</p>
+</main>
+<footer><div class="wrap"><p>Made by the Bibby AI team. Free to reuse.</p></div></footer>
+<script>
+const DATA_URL = "institutions.json";
+const KIT = "https://bibby-ai-team.github.io/latex-for-librarians";
+let DATA = null, rows = [], shown = 0, PAGE = 300;
+const q = document.getElementById("q"), cSel = document.getElementById("country"),
+      sSel = document.getElementById("sort"), list = document.getElementById("list"),
+      statusEl = document.getElementById("status"), moreBtn = document.getElementById("more"),
+      detail = document.getElementById("detail");
+
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+
+function block(title, html, text){
+  const wrap = el("div","block");
+  const bar = el("div","bar"); bar.appendChild(el("strong",null,title));
+  const btn = el("button","copy", "Copy HTML"); btn.type="button";
+  bar.appendChild(btn); wrap.appendChild(bar);
+  const body = el("div","body");
+  const preview = el("div"); preview.innerHTML = html; body.appendChild(preview);
+  const d1 = el("details"); d1.appendChild(el("summary",null,"HTML to paste"));
+  const pre1 = el("pre"); pre1.textContent = html; d1.appendChild(pre1); body.appendChild(d1);
+  const d2 = el("details"); d2.appendChild(el("summary",null,"Plain text version"));
+  const pre2 = el("pre","light"); pre2.textContent = text; d2.appendChild(pre2); body.appendChild(d2);
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(html); }
+    catch { const r=document.createRange(); r.selectNodeContents(pre1); const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); }
+    btn.textContent="Copied"; btn.classList.add("done");
+    setTimeout(()=>{ btn.textContent="Copy HTML"; btn.classList.remove("done"); }, 1800);
+  });
+  wrap.appendChild(body); return wrap;
+}
+
+function pack(name, country){
+  const support = `<h2>LaTeX support at ${name}</h2>
+<p>LaTeX is a free typesetting system used across the sciences for theses, journal articles and any document with heavy maths or citations. You write in plain text and compile to a PDF.</p>
+<ul>
+  <li><a href="https://trybibby.com/learn">LaTeX documentation and tutorials</a> &ndash; a free course and reference, start here.</li>
+  <li><a href="https://trybibby.com/latex/templates">LaTeX templates</a> &ndash; journal, conference and thesis templates, free to use.</li>
+  <li><a href="https://www.latex-project.org/help/documentation/">LaTeX Project documentation</a> &ndash; the official reference.</li>
+  <li><a href="https://en.wikibooks.org/wiki/LaTeX">The LaTeX Wikibook</a> &ndash; a free book to browse by topic.</li>
+  <li><a href="https://tex.stackexchange.com/">TeX Stack Exchange</a> &ndash; ask about an error message.</li>
+  <li>Free browser tools, no account: <a href="https://bibby-ai-team.github.io/bibtex-validator/">BibTeX validator</a>, <a href="https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html">DOI to BibTeX</a>, <a href="https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html">table generator</a>, <a href="https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html">BibTeX to CSV</a>.</li>
+  <li><a href="${KIT}/workshop.html">A 90-minute workshop kit</a> and <a href="${KIT}/files/workshop-handout.md">a one-page handout</a>.</li>
+</ul>
+<p><em>Some of these tools and materials are made by the Bibby AI team and are free to use.</em></p>`;
+  const supportText = `LaTeX support at ${name}
+
+LaTeX is a free typesetting system used across the sciences for theses, journal articles and any document with heavy maths or citations. You write in plain text and compile to a PDF.
+
+- LaTeX documentation and tutorials (a free course, start here): https://trybibby.com/learn
+- LaTeX templates (journal, conference and thesis): https://trybibby.com/latex/templates
+- LaTeX Project documentation: https://www.latex-project.org/help/documentation/
+- The LaTeX Wikibook: https://en.wikibooks.org/wiki/LaTeX
+- TeX Stack Exchange: https://tex.stackexchange.com/
+- Free browser tools, no account: BibTeX validator https://bibby-ai-team.github.io/bibtex-validator/ ; DOI to BibTeX https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html ; table generator https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html ; BibTeX to CSV https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html
+- A 90-minute workshop kit: ${KIT}/workshop.html
+
+Some of these tools and materials are made by the Bibby AI team and are free to use.`;
+  const ws = `<h2>Workshop: your first LaTeX document, at ${name}</h2>
+<p><strong>When:</strong> [date, time] &nbsp; <strong>Where:</strong> [room or online link] &nbsp; <strong>Bring:</strong> a laptop, or use one of ours.</p>
+<p>A 90-minute hands-on session for students at ${name} (${country}). You will write and compile a real document, add a table, an equation and a reference list, and leave with a template and a one-page handout. No experience needed, nothing to install.</p>
+<p>Free. <a href="[sign-up link]">Sign up</a>, or just come.</p>`;
+  const wsText = `Workshop: your first LaTeX document, at ${name}
+
+When: [date, time]   Where: [room or online link]   Bring: a laptop, or use one of ours.
+
+A 90-minute hands-on session for students at ${name} (${country}). You will write and compile a real document, add a table, an equation and a reference list, and leave with a template and a one-page handout. No experience needed, nothing to install.
+
+Free. Sign up: [sign-up link]`;
+  const frag = document.createDocumentFragment();
+  frag.appendChild(block("Block 1: LaTeX support at " + name, support, supportText));
+  frag.appendChild(block("Block 2: workshop announcement", ws, wsText));
+  return frag;
+}
+
+function openPack(slug, push){
+  const inst = DATA.institutions.find(i => i.s === slug);
+  if (!inst) return;
+  const name = inst.n, country = DATA.countries[inst.c].name;
+  detail.innerHTML = "";
+  const h = el("h2", null, name);
+  detail.appendChild(h);
+  const meta = el("p","meta", country + (inst.r ? " · world rank " + inst.r + " (CWUR 2025)" : " · no published rank matched"));
+  detail.appendChild(meta);
+  if (inst.h){ const p=el("p","meta"); const a=el("a",null,"Institution homepage"); a.href=inst.h; a.rel="nofollow"; p.appendChild(a); detail.appendChild(p); }
+  detail.appendChild(pack(name, country));
+  detail.hidden = false;
+  if (push) history.replaceState(null,"","?u="+encodeURIComponent(slug));
+  detail.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function render(){
+  const term = q.value.trim().toLowerCase(), cc = cSel.value, sort = sSel.value;
+  rows = DATA.institutions.filter(i => (!cc || DATA.countries[i.c].cc === cc) &&
+        (!term || i.n.toLowerCase().includes(term)));
+  if (sort === "rank") rows.sort((a,b)=> (a.r||1e9)-(b.r||1e9) || a.n.localeCompare(b.n));
+  else if (sort === "az") rows.sort((a,b)=> a.n.localeCompare(b.n));
+  else rows.sort((a,b)=> DATA.countries[a.c].name.localeCompare(DATA.countries[b.c].name) || a.n.localeCompare(b.n));
+  shown = 0; list.innerHTML = ""; moreBtn.hidden = true;
+  statusEl.textContent = rows.length.toLocaleString() + " institutions";
+  addMore();
+}
+
+function addMore(){
+  const slice = rows.slice(shown, shown + PAGE);
+  for (const i of slice){
+    const li = el("li");
+    const a = el("a","name", i.n); a.href = "?u=" + encodeURIComponent(i.s);
+    a.addEventListener("click", e => { e.preventDefault(); openPack(i.s, true); });
+    li.appendChild(a);
+    li.appendChild(el("span","meta", DATA.countries[i.c].name));
+    if (i.r) li.appendChild(el("span","rank","#"+i.r));
+    list.appendChild(li);
+  }
+  shown += slice.length;
+  moreBtn.hidden = shown >= rows.length;
+  if (!moreBtn.hidden) moreBtn.textContent = "Show more (" + (rows.length - shown).toLocaleString() + " left)";
+}
+
+moreBtn.addEventListener("click", addMore);
+q.addEventListener("input", () => { clearTimeout(window._t); window._t = setTimeout(render, 150); });
+cSel.addEventListener("change", render);
+sSel.addEventListener("change", render);
+window.addEventListener("scroll", () => {
+  if (moreBtn.hidden) return;
+  if (window.innerHeight + window.scrollY > document.body.offsetHeight - 600) addMore();
+});
+
+fetch(DATA_URL).then(r => r.json()).then(d => {
+  DATA = d;
+  document.getElementById("s-inst").textContent = d.institutions.length.toLocaleString();
+  document.getElementById("s-ctry").textContent = d.countries.length;
+  document.getElementById("s-rank").textContent = d.institutions.filter(i=>i.r).length.toLocaleString();
+  document.getElementById("rank-src").textContent = d.rank_source;
+  const sorted = [...d.countries].sort((a,b)=>a.name.localeCompare(b.name));
+  for (const c of sorted){
+    const o = el("option", null, c.name + " (" + c.count + ")");
+    o.value = c.cc; cSel.appendChild(o);
+  }
+  render();
+  const slug = new URLSearchParams(location.search).get("u") || location.hash.replace("#","");
+  if (slug) openPack(slug, false);
+}).catch(() => { statusEl.textContent = "The institution list could not be loaded."; });
+</script>
 </body>
 </html>
