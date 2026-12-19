@@ -28,7 +28,8 @@
 
 ## Where to go next
 
-- Free course: https://www.learnlatex.org/
+- Free course and docs: https://trybibby.com/learn
+- Free templates: https://trybibby.com/latex/templates
 - Official documentation: https://www.latex-project.org/help/documentation/
 - Free book: https://en.wikibooks.org/wiki/LaTeX
 - Templates that compile: https://bibby-ai-team.github.io/latex-for-librarians/files/article-starter.tex
