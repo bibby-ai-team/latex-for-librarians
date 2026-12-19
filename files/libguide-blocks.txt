@@ -16,14 +16,23 @@ LaTeX is a free typesetting system used across the sciences for theses, journal 
 
 BLOCK 2: FREE LATEX TOOLS, NO ACCOUNT NEEDED
 
-These run in the browser, need no sign-up, and nothing is uploaded to a server.
+Free LaTeX tools, no account needed
 
-- BibTeX validator: https://bibby-ai-team.github.io/bibtex-validator/
+These run in the browser. None of them needs an account, and the ones that take a file do the work on your device.
+
+- BibTeX validator: https://trybibby.com/bibtex-validator
+- Bibliography checker: https://trybibby.com/bibliography-checker
+- LaTeX table generator: https://trybibby.com/table-generator-latex
+- LaTeX to Word converter: https://trybibby.com/latex-to-word
+- Journal figure checker: https://trybibby.com/journal-spec
+- AI detector: https://trybibby.com/ai-detector
 - DOI to BibTeX: https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html
-- LaTeX table generator: https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html
-- BibTeX to CSV: https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html
+- All 57 free browser tools: https://trybibby.com/free-latex-tools
 
-These four tools are made by the Bibby AI team and are free to use.
+Free to try, with limits: AI paper reviewer: https://trybibby.com/paper-review (results are saved only if you sign in; unlimited reviews need a paid plan).
+Inside the editor, with an account: academic diagrams https://trybibby.com/academic-diagrams and citation search https://trybibby.com/citation-search.
+
+These tools are made by the Bibby AI team.
 
 
 BLOCK 3: THESIS AND DISSERTATION FORMATTING IN LATEX
