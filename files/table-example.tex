@@ -1,0 +1,66 @@
+% table-example.tex
+% Three table patterns students ask about most: a simple table,
+% a wide table that needs to shrink to the page, and a table with a note.
+% Compile: pdflatex table-example
+
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{tabularx}   % for the wide table
+
+% Optional: add \usepackage{hyperref} for clickable links and cross-references
+% (it is left out here so the file compiles on a minimal TeX installation).
+
+\begin{document}
+
+% Note for students: the \toprule / \midrule / \bottomrule rules used in many
+% journals come from the booktabs package. This file uses plain \hline rules so
+% it compiles on any installation; if you have booktabs, swap the \hline lines.
+
+\section{A simple table}
+\begin{table}[htbp]
+  \centering
+  \caption{Simple table with vertical rules.}
+  \begin{tabular}{|l|c|r|}
+    \hline
+    Method & Year & Score \\
+    \hline
+    Baseline & 2019 & 61.2 \\
+    Method A & 2021 & 68.4 \\
+    Method B & 2023 & 71.0 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{A wide table}
+\begin{table}[htbp]
+  \centering
+  \caption{A wide table that fills the text width.}
+  \begin{tabularx}{\linewidth}{Xrrr}
+    \hline
+    Description of the condition & Precision & Recall & F1 \\
+    \hline
+    A long description that would otherwise push the table past the margin
+      & 0.91 & 0.88 & 0.89 \\
+    A shorter one & 0.85 & 0.90 & 0.87 \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\section{A table with a note}
+\begin{table}[htbp]
+  \centering
+  \caption{Table with a note underneath.}
+  \begin{tabular}{lrr}
+    \hline
+    Group & n & Mean \\
+    \hline
+    Control & 32 & 4.10 \\
+    Treatment & 31 & 4.85 \\
+    \hline
+  \end{tabular}
+  \par\smallskip
+  \parbox{0.8\linewidth}{\footnotesize Note: means are unadjusted. Sample
+  sizes exclude three incomplete records.}
+\end{table}
+
+\end{document}
