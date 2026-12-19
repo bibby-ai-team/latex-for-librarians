@@ -61,7 +61,7 @@ const TOOLS = [
   },
   {
     "name": "DOI to BibTeX",
-    "desc": "A small tool the bibby ai team publishes separately: give it a doi, get a reference entry",
+    "desc": "A small tool the Bibby AI team publishes separately: give it a DOI, get a reference entry",
     "url": "https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html"
   }
 ];
