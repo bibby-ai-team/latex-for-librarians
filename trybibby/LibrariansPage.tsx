@@ -13,8 +13,8 @@ const BLOCKS = [
   },
   {
     "title": "Free LaTeX tools, no account needed",
-    "html": "<h2>Free LaTeX tools, no account needed</h2>\n<p>These run in the browser, need no sign-up, and nothing is uploaded to a server.</p>\n<ul>\n  <li><a href=\"https://bibby-ai-team.github.io/bibtex-validator/\">BibTeX validator</a> &ndash; find the errors in a .bib file that stop a document compiling.</li>\n  <li><a href=\"https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html\">DOI to BibTeX</a> &ndash; turn a DOI into a reference entry.</li>\n  <li><a href=\"https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html\">LaTeX table generator</a> &ndash; build a table and copy the code.</li>\n  <li><a href=\"https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html\">BibTeX to CSV</a> &ndash; turn a .bib file into a spreadsheet.</li>\n</ul>\n<p><em>These four tools are made by the Bibby AI team and are free to use.</em></p>",
-    "text": "Free LaTeX tools, no account needed\n\nThese run in the browser, need no sign-up, and nothing is uploaded to a server.\n\n- BibTeX validator: https://bibby-ai-team.github.io/bibtex-validator/\n- DOI to BibTeX: https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html\n- LaTeX table generator: https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html\n- BibTeX to CSV: https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html\n\nThese four tools are made by the Bibby AI team and are free to use."
+    "html": "<h2>Free LaTeX tools, no account needed</h2>\n<p>These run in the browser. None of them needs an account, and the ones that take a file do the work on your device.</p>\n<ul>\n  <li><a href=\"https://trybibby.com/bibtex-validator\">BibTeX validator</a> &ndash; find the errors in a .bib file that stop a document compiling.</li>\n  <li><a href=\"https://trybibby.com/bibliography-checker\">Bibliography checker</a> &ndash; check a reference list before submission.</li>\n  <li><a href=\"https://trybibby.com/table-generator-latex\">LaTeX table generator</a> &ndash; build a table and copy the code.</li>\n  <li><a href=\"https://trybibby.com/latex-to-word\">LaTeX to Word converter</a> &ndash; turn a .tex file into a .docx for a co-author or a committee.</li>\n  <li><a href=\"https://trybibby.com/journal-spec\">Journal figure checker</a> &ndash; upload a figure and see the pixel width a venue needs.</li>\n  <li><a href=\"https://trybibby.com/ai-detector\">AI detector</a> &ndash; a free check on how AI-like a passage reads, nothing uploaded.</li>\n  <li><a href=\"https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html\">DOI to BibTeX</a> &ndash; a small tool the Bibby AI team publishes separately: give it a DOI, get a reference entry.</li>\n  <li><a href=\"https://trybibby.com/free-latex-tools\">All 57 free browser tools</a> &ndash; the full index of what runs without an account.</li>\n</ul>\n<p>Free to try, with limits: <a href=\"https://trybibby.com/paper-review\">AI paper reviewer</a> gives feedback on a draft; results are saved only if you sign in, and unlimited reviews need a paid plan.</p>\n<p>Inside the editor, with an account: <a href=\"https://trybibby.com/academic-diagrams\">academic diagrams</a> and <a href=\"https://trybibby.com/citation-search\">citation search</a>.</p>\n<p><em>These tools are made by the Bibby AI team.</em></p>",
+    "text": "Free LaTeX tools, no account needed\n\nThese run in the browser. None of them needs an account, and the ones that take a file do the work on your device.\n\n- BibTeX validator: https://trybibby.com/bibtex-validator\n- Bibliography checker: https://trybibby.com/bibliography-checker\n- LaTeX table generator: https://trybibby.com/table-generator-latex\n- LaTeX to Word converter: https://trybibby.com/latex-to-word\n- Journal figure checker: https://trybibby.com/journal-spec\n- AI detector: https://trybibby.com/ai-detector\n- DOI to BibTeX: https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html\n- All 57 free browser tools: https://trybibby.com/free-latex-tools\n\nFree to try, with limits: AI paper reviewer: https://trybibby.com/paper-review (results are saved only if you sign in; unlimited reviews need a paid plan).\nInside the editor, with an account: academic diagrams https://trybibby.com/academic-diagrams and citation search https://trybibby.com/citation-search.\n\nThese tools are made by the Bibby AI team."
   },
   {
     "title": "Thesis and dissertation formatting",
@@ -31,23 +31,38 @@ const BLOCKS = [
 const TOOLS = [
   {
     "name": "BibTeX validator",
-    "desc": "Find the errors in a .bib file that stop a document compiling.",
-    "url": "https://bibby-ai-team.github.io/bibtex-validator/"
+    "desc": "Find the errors in a .bib file that stop a document compiling",
+    "url": "https://trybibby.com/bibtex-validator"
   },
   {
-    "name": "DOI to BibTeX",
-    "desc": "Turn a DOI into a reference entry you can paste.",
-    "url": "https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html"
+    "name": "Bibliography checker",
+    "desc": "Check a reference list before submission",
+    "url": "https://trybibby.com/bibliography-checker"
   },
   {
     "name": "LaTeX table generator",
-    "desc": "Build a table in a grid or paste a CSV, copy the code.",
-    "url": "https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html"
+    "desc": "Build a table and copy the code",
+    "url": "https://trybibby.com/table-generator-latex"
   },
   {
-    "name": "BibTeX to CSV",
-    "desc": "Turn a .bib file into a spreadsheet for a reading list or audit.",
-    "url": "https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html"
+    "name": "LaTeX to Word converter",
+    "desc": "Turn a .tex file into a .docx for a co-author or a committee",
+    "url": "https://trybibby.com/latex-to-word"
+  },
+  {
+    "name": "Journal figure checker",
+    "desc": "Upload a figure and see the pixel width a venue needs",
+    "url": "https://trybibby.com/journal-spec"
+  },
+  {
+    "name": "AI detector",
+    "desc": "A free check on how ai-like a passage reads, nothing uploaded",
+    "url": "https://trybibby.com/ai-detector"
+  },
+  {
+    "name": "DOI to BibTeX",
+    "desc": "A small tool the bibby ai team publishes separately: give it a doi, get a reference entry",
+    "url": "https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html"
   }
 ];
 
@@ -205,7 +220,18 @@ export default function LibrariansPage() {
                 </div>
               ))}
             </div>
-            <p className="small" style={{ marginTop: 14 }}>Made by the Bibby AI team; free to use.</p>
+            <p className="small" style={{ marginTop: 14 }}>
+              <a href="https://trybibby.com/free-latex-tools">All 57 free browser tools</a>, in one index.
+            </p>
+            <p className="small">
+              Free to try, with limits: <a href="https://trybibby.com/paper-review">AI paper reviewer</a> gives
+              feedback on a draft; results are saved only if you sign in, and unlimited reviews need a paid plan.
+            </p>
+            <p className="small">
+              Inside the editor, with an account: <a href="https://trybibby.com/academic-diagrams">academic diagrams</a> and 
+              <a href="https://trybibby.com/citation-search">citation search</a> across eight scholarly databases.
+            </p>
+            <p className="small">All of these are made by the Bibby AI team.</p>
           </div>
         </section>
 
