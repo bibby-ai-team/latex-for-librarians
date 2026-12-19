@@ -35,10 +35,14 @@
 - Templates that compile: https://bibby-ai-team.github.io/latex-for-librarians/files/article-starter.tex
 - Ask a question: https://tex.stackexchange.com/
 - Free browser tools, no account:
-  - BibTeX validator: https://bibby-ai-team.github.io/bibtex-validator/
+  - BibTeX validator: https://trybibby.com/bibtex-validator
+  - Bibliography checker: https://trybibby.com/bibliography-checker
+  - LaTeX table generator: https://trybibby.com/table-generator-latex
+  - LaTeX to Word converter: https://trybibby.com/latex-to-word
+  - Journal figure checker: https://trybibby.com/journal-spec
+  - AI detector: https://trybibby.com/ai-detector
   - DOI to BibTeX: https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html
-  - LaTeX table generator: https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html
-  - BibTeX to CSV: https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html
+  - All 57 free tools: https://trybibby.com/free-latex-tools
 
 Workshop kit and free resources: https://bibby-ai-team.github.io/latex-for-librarians/
 Made by the Bibby AI team; free to reuse.
