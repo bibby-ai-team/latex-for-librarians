@@ -33,7 +33,6 @@ If your app router keeps metadata in a separate file, move the `metadata` export
 - Four paste-ready blocks, each with a Copy HTML button, an HTML version and a plain-text
   fallback: getting started, the free tools, thesis formatting, and a workshop announcement with
   placeholders for date, room and sign-up link.
-- A Learn and templates section: trybibby.com/learn and trybibby.com/latex/templates, both free.
 - The four free tools, each linked: BibTeX validator, DOI to BibTeX, LaTeX table generator,
   BibTeX to CSV.
 - Four templates that compile, the workshop kit, and the university packs.
