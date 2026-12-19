@@ -12,24 +12,11 @@ Two versions of the same page. Use one, not both.
 2. Nothing else is needed. The component is `"use client"`, imports only React, and carries its
    own inline `<style>`. It does not use Tailwind classes or the site's design-system components,
    so it will not collide with them.
-3. The route is then `/for/librarians`.
+3. The route is then `/for/librarians`, and the page title and description come from the
+   `metadata` export at the top of the file.
 
-The component is a client component, so it cannot export `metadata` itself. Add the title and
-description next to it, in `app/for/librarians/layout.tsx`:
-
-```tsx
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "LaTeX for your library | Bibby",
-  description:
-    "A free kit for librarians: what LaTeX is, why students ask for it, free tools with no account, templates that compile, a paste-ready guide section and a 90-minute workshop kit.",
-};
-
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
-}
-```
+If your app router keeps metadata in a separate file, move the `metadata` export into
+`app/for/librarians/layout.tsx` or `page.tsx` as you normally do.
 
 ## Option B: the static page
 
@@ -46,6 +33,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 - Four paste-ready blocks, each with a Copy HTML button, an HTML version and a plain-text
   fallback: getting started, the free tools, thesis formatting, and a workshop announcement with
   placeholders for date, room and sign-up link.
+- A Learn and templates section: trybibby.com/learn and trybibby.com/latex/templates, both free.
 - The four free tools, each linked: BibTeX validator, DOI to BibTeX, LaTeX table generator,
   BibTeX to CSV.
 - Four templates that compile, the workshop kit, and the university packs.
