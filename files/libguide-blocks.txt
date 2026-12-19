@@ -7,7 +7,8 @@ BLOCK 1: GETTING STARTED WITH LATEX
 
 LaTeX is a free typesetting system used across the sciences for theses, journal articles and any document with heavy maths or citations. You write in plain text and compile to a PDF.
 
-- Learn LaTeX (a free course, start here): https://www.learnlatex.org/
+- LaTeX documentation and tutorials (a free course, start here): https://trybibby.com/learn
+- LaTeX templates (journal, conference and thesis): https://trybibby.com/latex/templates
 - LaTeX Project documentation: https://www.latex-project.org/help/documentation/
 - The LaTeX Wikibook: https://en.wikibooks.org/wiki/LaTeX
 - TeX Stack Exchange: https://tex.stackexchange.com/
