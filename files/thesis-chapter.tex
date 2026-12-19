@@ -1,0 +1,62 @@
+% thesis-chapter.tex
+% A chapter-style document: numbered sections, cross-references, a bibliography.
+% Compile: pdflatex thesis-chapter ; bibtex thesis-chapter ; pdflatex twice more.
+% For a real thesis, use your graduate school's own class file if one exists.
+
+\documentclass[12pt]{report}
+
+\usepackage[a4paper,margin=3cm]{geometry}
+\usepackage{amsmath}
+\usepackage{natbib}
+
+\title{Thesis Title}
+\author{Your Name}
+\date{\today}
+
+% Optional: add \usepackage{hyperref} for clickable links and cross-references
+% (it is left out here so the file compiles on a minimal TeX installation).
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter{Introduction}
+\label{ch:intro}
+
+A thesis is a long document, and that is exactly the case LaTeX is built for:
+chapter and section numbers, a table of contents and a bibliography all
+maintain themselves.
+
+\section{Motivation}
+\label{sec:motivation}
+Cross-references are labels, not numbers. Chapter~\ref{ch:intro} and
+Section~\ref{sec:motivation} will renumber themselves if you add material
+above them.
+
+\section{Contributions}
+\label{sec:contributions}
+\begin{enumerate}
+  \item The first contribution.
+  \item The second contribution, which cites \citet{lamport1994}.
+\end{enumerate}
+
+\chapter{Methods}
+\label{ch:methods}
+
+\section{Model}
+\label{sec:model}
+A displayed equation with a label, referenced later:
+\begin{equation}
+  \label{eq:loss}
+  \mathcal{L}(\theta) = \frac{1}{N}\sum_{i=1}^{N} \ell\bigl(y_i, f_\theta(x_i)\bigr).
+\end{equation}
+The loss in Equation~\ref{eq:loss} is the one used throughout.
+
+\section{Data}
+\label{sec:data}
+Describe the data. Cite as \citep{vaswani2017} for a parenthetical reference.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
