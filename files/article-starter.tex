@@ -1,0 +1,83 @@
+% article-starter.tex
+% A small, plain article that compiles with pdfLaTeX on a fresh TeX Live install.
+% Every line is commented so a beginner can see what it does.
+% Compile: pdflatex article-starter.tex   (run it twice so cross-references settle)
+
+\documentclass[11pt]{article}          % 11pt body text, article class
+
+\usepackage[a4paper,margin=2.5cm]{geometry}  % page size and margins
+\usepackage{amsmath,amssymb}                 % maths symbols and environments
+\usepackage{graphicx}                        % \rule placeholder below; also for real images
+\usepackage{natbib}                          % author-year citations
+
+\title{Your First LaTeX Document}
+\author{Your Name\\Your Department}
+\date{\today}
+
+% Optional: add \usepackage{hyperref} for clickable links and cross-references
+% (it is left out here so the file compiles on a minimal TeX installation).
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A one-page starter: a title, a section, an equation, a table and a figure
+placeholder. Replace the text, keep the structure.
+\end{abstract}
+
+\section{Introduction}
+LaTeX turns plain text with a few commands into a typeset PDF. You write
+paragraphs as paragraphs; you do not press Enter at the end of every line.
+Leave a blank line between paragraphs.
+
+\section{An equation}
+Equations are written inline like $E = mc^2$, or displayed and numbered:
+\begin{equation}
+  \label{eq:quadratic}
+  x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}.
+\end{equation}
+Equation~\ref{eq:quadratic} can be referenced by its label, so the number
+stays correct however much you edit above it.
+
+\section{A table}
+\begin{table}[htbp]
+  \centering
+  \caption{Three measurements.}
+  \label{tab:measurements}
+  \begin{tabular}{lrr}
+    \hline
+    Sample & Mass (g) & Error (\%) \\
+    \hline
+    A & 12.4 & 0.8 \\
+    B & 12.9 & 0.5 \\
+    C & 11.8 & 1.2 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:measurements} shows the pattern: one row of headings, a rule,
+the data, a rule.
+
+\section{A figure}
+Real figures use \verb|\includegraphics{photo.png}|. This placeholder needs no
+image file, so the document compiles anywhere.
+\begin{figure}[htbp]
+  \centering
+  \rule{0.6\linewidth}{4cm}
+  \caption{A placeholder that occupies the space a figure would.}
+  \label{fig:placeholder}
+\end{figure}
+
+\section{Citations}
+A citation looks like this: \citet{knuth1984} wrote the reference book on the
+subject. The entries live in a separate file, \verb|references.bib|.
+% Compile order for a bibliography:
+%   pdflatex article-starter
+%   bibtex   article-starter
+%   pdflatex article-starter
+%   pdflatex article-starter
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
