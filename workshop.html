@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaTeX workshop kit: 90 minutes, run it yourself</title>
+<meta name="description" content="A complete 90-minute LaTeX workshop a librarian can run: timed outline, three tested exercises with solutions, a one-page handout, a slide outline and troubleshooting notes.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Workshop kit</p>
+    <h1>Your first LaTeX document: a 90-minute workshop</h1>
+    <p class="lead">Everything needed to run this session yourself: a timed outline, three exercises that work, a handout, a slide outline and the errors you are most likely to hit. You do not need to know LaTeX beforehand.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>What the session does</h2>
+  <p>Students write a real document, compile it, break it on purpose and fix it, then add a table, an equation and a bibliography. They leave with a compiled PDF they made and the files to keep going.</p>
+  <p>By the end they can: compile a document, fix the three errors beginners actually get, add a section and a cross-reference, add a table and an equation, and cite from a <code>.bib</code> file.</p>
+
+  <h3>What you need</h3>
+  <ul>
+    <li>A room with power and wifi, and 90 minutes. Fifteen to twenty attendees is comfortable for one facilitator; more than that and pair people up.</li>
+    <li>A browser-based editor so nothing has to be installed. Overleaf has a free tier and a free account is enough for this session. If your institution blocks it, install TeX Live on the lab machines instead and run everything from a terminal, or use a local editor.</li>
+    <li>The four files from this kit on a USB stick and at a short link you can put on the board: <a href="files/article-starter.tex">article-starter.tex</a>, <a href="files/table-example.tex">table-example.tex</a>, <a href="files/references.bib">references.bib</a> and <a href="files/thesis-chapter.tex">thesis-chapter.tex</a>.</li>
+    <li>The handout, printed one per person (it is the section <a href="#handout">Handout</a> below).</li>
+  </ul>
+
+  <h3>Before the session</h3>
+  <table>
+    <thead><tr><th>When</th><th>Do this</th></tr></thead>
+    <tbody>
+      <tr><td>Two weeks before</td><td>Book the room and check the network allows the editor you plan to use. Test one machine end to end: create an account, compile a document, download the PDF.</td></tr>
+      <tr><td>One week before</td><td>Announce it with the text in Block 4 on the <a href="index.html">main page</a>. Ask people to bring a laptop if they have one.</td></tr>
+      <tr><td>The day before</td><td>Re-test the editor and the sample files on the room's network. Put the four sample files on a USB stick. Print the handout.</td></tr>
+      <tr><td>On the day</td><td>Write the short link to this kit on the board. Have two spare laptops ready for people without one.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><p>If wifi fails, the session still works with a local TeX installation. If both fail, run the first 20 minutes as a demonstration from your own screen and hand out the files and the handout; the exercises then become homework with the solutions included in this kit.</p></div>
+</section>
+
+<section>
+  <h2>Timed outline</h2>
+  <table>
+    <thead><tr><th>Time</th><th>Segment</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td>0:00&ndash;0:05</td><td>Welcome</td><td>What LaTeX is, in two minutes: plain text plus commands, compiled to a PDF. What they will leave with.</td></tr>
+      <tr><td>0:05&ndash;0:20</td><td>Set up</td><td>Everyone creates an account or opens the lab editor, starts a blank project, and pastes in the first document. Do this together, slowly; it is where most of the session's problems appear.</td></tr>
+      <tr><td>0:20&ndash;0:35</td><td>Exercise 1: compile it, break it, fix it</td><td>Compile the starter. Then delete one closing brace and compile again to see a real error message, and fix it.</td></tr>
+      <tr><td>0:35&ndash;0:50</td><td>Exercise 2: sections and an equation</td><td>Add a section, add a label, reference it, add a displayed equation.</td></tr>
+      <tr><td>0:50&ndash;1:05</td><td>Exercise 3: a table and a citation</td><td>Paste the table example, then add a citation from <code>references.bib</code> and compile the bibliography.</td></tr>
+      <tr><td>1:05&ndash;1:15</td><td>Break a bibliography on purpose</td><td>Use the free BibTeX validator to find a broken entry, fix it, recompile. This is the single most useful five minutes in the session.</td></tr>
+      <tr><td>1:15&ndash;1:25</td><td>Where to go next</td><td>Templates for their thesis or journal, CTAN, TeX Stack Exchange, and the free tools list.</td></tr>
+      <tr><td>1:25&ndash;1:30</td><td>Wrap</td><td>Handout, the link to this kit, and one ask: try one page of their own work this week.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Exercise 1: compile it, break it, fix it</h2>
+  <p><strong>Do:</strong> paste <a href="files/article-starter.tex">article-starter.tex</a> into a blank project and compile. You should get a one-page PDF titled "Your First LaTeX Document".</p>
+  <p><strong>Then break it:</strong> delete the closing brace at the end of the line <code>\date{\today}</code> and compile again. The editor shows an error, usually ending with "Emergency stop" or "Runaway argument".</p>
+  <p><strong>Then fix it:</strong> put the brace back and compile. The PDF returns.</p>
+  <p><strong>The point to make:</strong> an error in LaTeX stops the whole document, and the line number in the message is where the compiler noticed, which is often a line or two after the real mistake. Look above the reported line, and look for the first error, not the last.</p>
+  <p class="small">Solution: the file as supplied compiles. Nothing to hand out beyond the file itself.</p>
+</section>
+
+<section>
+  <h2>Exercise 2: a section, a label, an equation</h2>
+  <p><strong>Do:</strong> at the end of the document, before <code>\bibliographystyle</code>, add:</p>
+<pre>\section{Results}
+\label{sec:results}
+As shown in Section~\ref{sec:results}, references follow the labels.
+
+\begin{equation}
+  \label{eq:mean}
+  \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i .
+\end{equation}
+The mean in Equation~\ref{eq:mean} is the arithmetic mean.</pre>
+  <p><strong>Expected:</strong> a new numbered section, and the reference prints the number, not the word. Change the order of the sections and the numbers follow.</p>
+  <p><strong>The point to make:</strong> <code>~</code> keeps "Section" and its number on the same line. Compile twice if a reference shows as <code>??</code>.</p>
+</section>
+
+<section>
+  <h2>Exercise 3: a table, then a citation</h2>
+  <p><strong>Do:</strong> paste one table from <a href="files/table-example.tex">table-example.tex</a> into the document. Compile.</p>
+  <p>Then create a file called <code>references.bib</code> in the same project, paste in <a href="files/references.bib">references.bib</a>, and add <code>\cite{knuth1984}</code> in a sentence. Add <code>\bibliographystyle{plainnat}</code> and <code>\bibliography{references}</code> before <code>\end{document}</code>. Compile, run the bibliography step if the editor has one, compile again.</p>
+  <p><strong>Expected:</strong> a numbered citation in the text and a reference list at the end.</p>
+  <p><strong>If it fails:</strong> the bibliography step must run between two LaTeX compiles. In Overleaf it is automatic; locally the order is <code>pdflatex</code>, <code>bibtex</code>, <code>pdflatex</code>, <code>pdflatex</code>.</p>
+</section>
+
+<section>
+  <h2>Exercise 4: break a bibliography on purpose</h2>
+  <p><strong>Do:</strong> take the <code>references.bib</code> file and delete a comma between two fields in the <code>lamport1994</code> entry, or change <code>@article</code> to <code>@articel</code>. Compile. The bibliography either drops the entry or the compile fails.</p>
+  <p>Now paste the file into the <a href="https://bibby-ai-team.github.io/bibtex-validator/">BibTeX validator</a> and read what it reports. Fix the file by hand and compile again.</p>
+  <p><strong>The point to make:</strong> most bibliography problems are a missing comma, a missing field for the entry type, or a duplicated key, and they are easier to see in a checker than in a log file. The validator runs in the browser and needs no account.</p>
+</section>
+
+<section>
+  <h2>Troubleshooting the errors you will actually see</h2>
+  <table>
+    <thead><tr><th>Message</th><th>What it usually means</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Missing $ inserted</td><td>A maths symbol or underscore outside maths mode.</td><td>Wrap the maths in <code>$...$</code>; write <code>\_</code> for a literal underscore.</td></tr>
+      <tr><td>Undefined control sequence</td><td>A command that does not exist, or a package that was not loaded.</td><td>Check the spelling, then check the <code>\usepackage</code> line.</td></tr>
+      <tr><td>File not found</td><td>A filename or a package that is not installed.</td><td>Check the name and extension; for a package, install it or drop the feature.</td></tr>
+      <tr><td>?? where a number should be</td><td>Cross-reference not resolved yet.</td><td>Compile again.</td></tr>
+      <tr><td>Citation undefined</td><td>The bibliography step has not run, or the key does not exist.</td><td>Run the bibliography step, then compile twice; check the key in the <code>.bib</code> file.</td></tr>
+      <tr><td>Overfull hbox</td><td>A line is slightly too wide. It is a warning, not an error.</td><td>Usually ignore it; rephrase the sentence if it looks bad.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Slide outline</h2>
+  <p>Twelve slides is enough. The outline is in <a href="files/slide-outline.md">slide-outline.md</a>; keep the slides short and let the exercises carry the session.</p>
+  <ol>
+    <li>Title: your first LaTeX document.</li>
+    <li>What you will leave with: a compiled PDF and the files.</li>
+    <li>What LaTeX is: plain text, commands, a compiler, a PDF.</li>
+    <li>When it is worth it: long, rule-bound, maths-heavy, many citations.</li>
+    <li>When it is not: a two-page memo, heavy track-changes collaboration.</li>
+    <li>The shape of a document: class, preamble, body.</li>
+    <li>Set up together (no slide content needed; keep this slide as the live demo).</li>
+    <li>Errors are normal: read the first one, look above the reported line.</li>
+    <li>Labels and references, not typed numbers.</li>
+    <li>Citations come from a file, not from typing.</li>
+    <li>Where to get templates: your graduate school, your journal, the galleries.</li>
+    <li>Where to get help: CTAN, TeX Stack Exchange, the free tools list.</li>
+  </ol>
+</section>
+
+<section id="handout">
+  <h2>Handout (print one per person)</h2>
+  <div class="card">
+    <h3>Your first LaTeX document: the one page to keep</h3>
+    <p><strong>The shape of every document</strong></p>
+<pre class="light">\documentclass{article}     % the document type
+\usepackage{amsmath}        % packages go in the preamble
+\begin{document}
+Hello, world.
+\end{document}</pre>
+    <p><strong>The commands you will use today</strong></p>
+<pre class="light">\section{Title}          numbered heading
+\label{sec:x}            name something
+\ref{sec:x}              print its number
+$E=mc^2$                 maths inside a sentence
+\begin{equation}...\end{equation}   numbered maths
+\cite{key}               cite from the .bib file
+\bibliography{references}  the .bib file, without .bib</pre>
+    <p><strong>When something breaks</strong></p>
+    <ul>
+      <li>Read the <em>first</em> error, not the last.</li>
+      <li>The line number is where the compiler noticed; look a line or two above.</li>
+      <li><code>Missing $</code>: a maths symbol outside maths.</li>
+      <li><code>??</code> where a number should be: compile again.</li>
+      <li>Citations: run the bibliography step, then compile twice.</li>
+    </ul>
+    <p><strong>Where to go next</strong></p>
+    <ul>
+      <li>Free documentation: <a href="https://www.overleaf.com/learn">overleaf.com/learn</a></li>
+      <li>Free book: <a href="https://en.wikibooks.org/wiki/LaTeX">the LaTeX Wikibook</a></li>
+      <li>Free templates: <a href="https://www.overleaf.com/latex/templates">overleaf.com/latex/templates</a></li>
+      <li>Ask a question: <a href="https://tex.stackexchange.com/">tex.stackexchange.com</a></li>
+      <li>Free browser tools, no account: <a href="https://bibby-ai-team.github.io/bibtex-validator/">BibTeX validator</a>, <a href="https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html">DOI to BibTeX</a>, <a href="https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html">table generator</a>, <a href="https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html">BibTeX to CSV</a></li>
+    </ul>
+    <p class="small">Workshop kit and free resources: <a href="index.html">this kit's main page</a>. Made by the Bibby AI team; free to reuse.</p>
+  </div>
+  <p class="small">A plain-text version of this handout is in the zip as <code>files/workshop-handout.md</code>.</p>
+</section>
+
+<section>
+  <h2>Notes for the facilitator</h2>
+  <ul>
+    <li><strong>Do not tour the features.</strong> Ninety minutes of typing beats ninety minutes of slides. If you fall behind, cut the slides, not the exercises.</li>
+    <li><strong>Setup is the risky part.</strong> Do it together, one step at a time, and ask people to raise a hand rather than wait silently.</li>
+    <li><strong>Say the error message out loud</strong> when it appears on your screen. Students assume an error means they broke something; show them it is normal and readable.</li>
+    <li><strong>Accessibility.</strong> The browser editor works with a keyboard and a screen reader, but the compiled-PDF preview does not. Offer the terminal route with TeX Live for anyone who needs it, and share the files in advance so nobody is typing from the screen.</li>
+    <li><strong>No account for anyone who does not want one.</strong> The local route needs no sign-up; keep a couple of lab machines with TeX Live installed for that.</li>
+    <li><strong>Disclosure.</strong> This kit is made by the Bibby AI team, which builds a LaTeX editor. Say so if you use the materials; the tools and templates here are free and require no account.</li>
+  </ul>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <p>Made by the Bibby AI team. Free to reuse. Last updated: 19 December 2026. <a href="index.html">Back to the main kit</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
