@@ -38,9 +38,9 @@
     <input id="q" type="search" placeholder="Search by institution name" aria-label="Search by institution name" autocomplete="off">
     <select id="country" aria-label="Filter by country"><option value="">All countries</option></select>
     <select id="sort" aria-label="Sort">
+      <option value="country">Sort: country, then world rank</option>
       <option value="rank">Sort: world rank</option>
       <option value="az">Sort: A to Z</option>
-      <option value="country">Sort: country</option>
     </select>
   </div>
   <p class="small" id="status" aria-live="polite"></p>
@@ -53,7 +53,7 @@
 </main>
 <footer><div class="wrap"><p>Made by the Bibby AI team. Free to reuse.</p></div></footer>
 <script>
-const DATA_URL = "institutions.json";
+const DATA_URL = "universities.json";
 const KIT = "https://bibby-ai-team.github.io/latex-for-librarians";
 let DATA = null, rows = [], shown = 0, PAGE = 300;
 const q = document.getElementById("q"), cSel = document.getElementById("country"),
@@ -61,6 +61,11 @@ const q = document.getElementById("q"), cSel = document.getElementById("country"
       statusEl = document.getElementById("status"), moreBtn = document.getElementById("more"),
       detail = document.getElementById("detail");
 
+function slugOf(n, cc){
+  const base = n.normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase()
+    .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return (base || "institution") + "-" + String(cc||"").toLowerCase();
+}
 function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
 
 function block(title, html, text){
@@ -127,9 +132,9 @@ Free. Sign up: [sign-up link]`;
 }
 
 function openPack(slug, push){
-  const inst = DATA.institutions.find(i => i.s === slug);
+  const inst = DATA.rows.find(i => i.slug === slug);
   if (!inst) return;
-  const name = inst.n, country = DATA.countries[inst.c].name;
+  const name = inst.n, country = inst.country;
   detail.innerHTML = "";
   const h = el("h2", null, name);
   detail.appendChild(h);
@@ -144,11 +149,11 @@ function openPack(slug, push){
 
 function render(){
   const term = q.value.trim().toLowerCase(), cc = cSel.value, sort = sSel.value;
-  rows = DATA.institutions.filter(i => (!cc || DATA.countries[i.c].cc === cc) &&
+  rows = DATA.rows.filter(i => (!cc || i.cc === cc) &&
         (!term || i.n.toLowerCase().includes(term)));
   if (sort === "rank") rows.sort((a,b)=> (a.r||1e9)-(b.r||1e9) || a.n.localeCompare(b.n));
   else if (sort === "az") rows.sort((a,b)=> a.n.localeCompare(b.n));
-  else rows.sort((a,b)=> DATA.countries[a.c].name.localeCompare(DATA.countries[b.c].name) || a.n.localeCompare(b.n));
+  else rows.sort((a,b)=> a.country.localeCompare(b.country) || (b.fame||0)-(a.fame||0) || a.n.localeCompare(b.n));
   shown = 0; list.innerHTML = ""; moreBtn.hidden = true;
   statusEl.textContent = rows.length.toLocaleString() + " institutions";
   addMore();
@@ -158,10 +163,10 @@ function addMore(){
   const slice = rows.slice(shown, shown + PAGE);
   for (const i of slice){
     const li = el("li");
-    const a = el("a","name", i.n); a.href = "?u=" + encodeURIComponent(i.s);
-    a.addEventListener("click", e => { e.preventDefault(); openPack(i.s, true); });
+    const a = el("a","name", i.n); a.href = "?u=" + encodeURIComponent(i.slug);
+    a.addEventListener("click", e => { e.preventDefault(); openPack(i.slug, true); });
     li.appendChild(a);
-    li.appendChild(el("span","meta", DATA.countries[i.c].name));
+    li.appendChild(el("span","meta", i.country));
     if (i.r) li.appendChild(el("span","rank","#"+i.r));
     list.appendChild(li);
   }
@@ -179,13 +184,27 @@ window.addEventListener("scroll", () => {
   if (window.innerHeight + window.scrollY > document.body.offsetHeight - 600) addMore();
 });
 
-fetch(DATA_URL).then(r => r.json()).then(d => {
-  DATA = d;
-  document.getElementById("s-inst").textContent = d.institutions.length.toLocaleString();
-  document.getElementById("s-ctry").textContent = d.countries.length;
-  document.getElementById("s-rank").textContent = d.institutions.filter(i=>i.r).length.toLocaleString();
-  document.getElementById("rank-src").textContent = d.rank_source;
-  const sorted = [...d.countries].sort((a,b)=>a.name.localeCompare(b.name));
+fetch(DATA_URL).then(r => { if (!r.ok) throw new Error("missing"); return r.json(); })
+  .catch(() => fetch("institutions.json").then(r => r.json()).then(d => d))
+  .then(d => {
+  let raw;
+  if (Array.isArray(d)) {
+    raw = d.map(x => ({ n: x.name, country: x.country, cc: x.country_code || "",
+                        h: x.homepage || "", fame: Number(x.fame) || 0 }));
+  } else {
+    raw = d.institutions.map(i => ({ n: i.n, country: d.countries[i.c].name, cc: d.countries[i.c].cc,
+                                     h: i.h || "", fame: i.r ? (2001 - i.r) : 0, r: i.r || null }));
+  }
+  raw.forEach(x => { if (x.r == null) x.r = x.fame > 0 ? (2001 - x.fame) : null; x.slug = slugOf(x.n, x.cc); });
+  const seen = new Set();
+  raw.forEach(x => { let s2 = x.slug, k = 2; while (seen.has(s2)) { s2 = x.slug + "-" + k++; } x.slug = s2; seen.add(s2); });
+  const cmap = new Map();
+  raw.forEach(x => { const c = cmap.get(x.cc) || { name: x.country, cc: x.cc, count: 0 }; c.count++; cmap.set(x.cc, c); });
+  DATA = { rows: raw, countries: [...cmap.values()] };
+  document.getElementById("s-inst").textContent = raw.length.toLocaleString();
+  document.getElementById("s-ctry").textContent = DATA.countries.length;
+  document.getElementById("s-rank").textContent = raw.filter(i => i.r).length.toLocaleString();
+  const sorted = [...DATA.countries].sort((a,b)=>a.name.localeCompare(b.name));
   for (const c of sorted){
     const o = el("option", null, c.name + " (" + c.count + ")");
     o.value = c.cc; cSel.appendChild(o);
