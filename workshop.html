@@ -26,7 +26,7 @@
   <h3>What you need</h3>
   <ul>
     <li>A room with power and wifi, and 90 minutes. Fifteen to twenty attendees is comfortable for one facilitator; more than that and pair people up.</li>
-    <li>A browser-based editor so nothing has to be installed. Overleaf has a free tier and a free account is enough for this session. If your institution blocks it, install TeX Live on the lab machines instead and run everything from a terminal, or use a local editor.</li>
+    <li>A browser-based editor so nothing has to be installed. Bibby has a free plan and a free account is enough for this session; it is the LaTeX editor this kit's authors build, and the session works just as well with TeX Live installed on lab machines instead.</li>
     <li>The four files from this kit on a USB stick and at a short link you can put on the board: <a href="files/article-starter.tex">article-starter.tex</a>, <a href="files/table-example.tex">table-example.tex</a>, <a href="files/references.bib">references.bib</a> and <a href="files/thesis-chapter.tex">thesis-chapter.tex</a>.</li>
     <li>The handout, printed one per person (it is the section <a href="#handout">Handout</a> below).</li>
   </ul>
@@ -91,7 +91,7 @@ The mean in Equation~\ref{eq:mean} is the arithmetic mean.</pre>
   <p><strong>Do:</strong> paste one table from <a href="files/table-example.tex">table-example.tex</a> into the document. Compile.</p>
   <p>Then create a file called <code>references.bib</code> in the same project, paste in <a href="files/references.bib">references.bib</a>, and add <code>\cite{knuth1984}</code> in a sentence. Add <code>\bibliographystyle{plainnat}</code> and <code>\bibliography{references}</code> before <code>\end{document}</code>. Compile, run the bibliography step if the editor has one, compile again.</p>
   <p><strong>Expected:</strong> a numbered citation in the text and a reference list at the end.</p>
-  <p><strong>If it fails:</strong> the bibliography step must run between two LaTeX compiles. In Overleaf it is automatic; locally the order is <code>pdflatex</code>, <code>bibtex</code>, <code>pdflatex</code>, <code>pdflatex</code>.</p>
+  <p><strong>If it fails:</strong> the bibliography step must run between two LaTeX compiles. In a browser editor it is usually automatic; locally the order is <code>pdflatex</code>, <code>bibtex</code>, <code>pdflatex</code>, <code>pdflatex</code>.</p>
 </section>
 
 <section>
@@ -163,9 +163,10 @@ $E=mc^2$                 maths inside a sentence
     </ul>
     <p><strong>Where to go next</strong></p>
     <ul>
-      <li>Free documentation: <a href="https://www.overleaf.com/learn">overleaf.com/learn</a></li>
+      <li>Free course: <a href="https://www.learnlatex.org/">learnlatex.org</a></li>
+      <li>Official documentation: <a href="https://www.latex-project.org/help/documentation/">latex-project.org</a></li>
       <li>Free book: <a href="https://en.wikibooks.org/wiki/LaTeX">the LaTeX Wikibook</a></li>
-      <li>Free templates: <a href="https://www.overleaf.com/latex/templates">overleaf.com/latex/templates</a></li>
+      <li>Templates that compile: <a href="files/article-starter.tex">article</a>, <a href="files/thesis-chapter.tex">thesis chapter</a></li>
       <li>Ask a question: <a href="https://tex.stackexchange.com/">tex.stackexchange.com</a></li>
       <li>Free browser tools, no account: <a href="https://bibby-ai-team.github.io/bibtex-validator/">BibTeX validator</a>, <a href="https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html">DOI to BibTeX</a>, <a href="https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html">table generator</a>, <a href="https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html">BibTeX to CSV</a></li>
     </ul>
