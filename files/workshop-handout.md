@@ -28,9 +28,10 @@
 
 ## Where to go next
 
-- Free documentation: https://www.overleaf.com/learn
+- Free course: https://www.learnlatex.org/
+- Official documentation: https://www.latex-project.org/help/documentation/
 - Free book: https://en.wikibooks.org/wiki/LaTeX
-- Free templates: https://www.overleaf.com/latex/templates
+- Templates that compile: https://bibby-ai-team.github.io/latex-for-librarians/files/article-starter.tex
 - Ask a question: https://tex.stackexchange.com/
 - Free browser tools, no account:
   - BibTeX validator: https://bibby-ai-team.github.io/bibtex-validator/
