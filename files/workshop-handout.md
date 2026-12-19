@@ -1,0 +1,42 @@
+# Your first LaTeX document: the one page to keep
+
+## The shape of every document
+
+    \documentclass{article}     % the document type
+    \usepackage{amsmath}        % packages go in the preamble
+    \begin{document}
+    Hello, world.
+    \end{document}
+
+## The commands you will use today
+
+    \section{Title}            numbered heading
+    \label{sec:x}              name something
+    \ref{sec:x}                print its number
+    $E=mc^2$                   maths inside a sentence
+    \begin{equation}...\end{equation}   numbered maths
+    \cite{key}                 cite from the .bib file
+    \bibliography{references}  the .bib file, without .bib
+
+## When something breaks
+
+- Read the first error, not the last.
+- The line number is where the compiler noticed; look a line or two above.
+- "Missing $": a maths symbol outside maths mode.
+- "??" where a number should be: compile again.
+- Citations: run the bibliography step, then compile twice.
+
+## Where to go next
+
+- Free documentation: https://www.overleaf.com/learn
+- Free book: https://en.wikibooks.org/wiki/LaTeX
+- Free templates: https://www.overleaf.com/latex/templates
+- Ask a question: https://tex.stackexchange.com/
+- Free browser tools, no account:
+  - BibTeX validator: https://bibby-ai-team.github.io/bibtex-validator/
+  - DOI to BibTeX: https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html
+  - LaTeX table generator: https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html
+  - BibTeX to CSV: https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html
+
+Workshop kit and free resources: https://bibby-ai-team.github.io/latex-for-librarians/
+Made by the Bibby AI team; free to reuse.
