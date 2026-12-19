@@ -1,0 +1,10 @@
+[
+  {"slug":"uchicago","institution":"University of Chicago","guide_title":"LaTeX and Overleaf","guide_url":"https://guides.lib.uchicago.edu/latex","library_name":""},
+  {"slug":"penn","institution":"University of Pennsylvania","guide_title":"LaTeX","guide_url":"https://guides.library.upenn.edu/latex","library_name":"Penn Libraries"},
+  {"slug":"cornell","institution":"Cornell University","guide_title":"LaTeX Resources for Graduate Students","guide_url":"https://guides.library.cornell.edu/latex","library_name":""},
+  {"slug":"yale","institution":"Yale University","guide_title":"BibTeX, natbib, biblatex: Managing Citations in LaTeX","guide_url":"https://guides.library.yale.edu/bibtex/home","library_name":"Yale University Library"},
+  {"slug":"purdue","institution":"Purdue University","guide_title":"BibTeX","guide_url":"https://guides.lib.purdue.edu/bibtex","library_name":"Purdue University Libraries","thesis_title":"Graduate School thesis templates","thesis_url":"https://www.purdue.edu/academics/ogsps/thesis/templates/"},
+  {"slug":"berkeley","institution":"University of California, Berkeley","guide_title":"LaTeX in Engineering and Physical Sciences","guide_url":"https://guides.lib.berkeley.edu/latex","library_name":""},
+  {"slug":"notre-dame","institution":"University of Notre Dame","guide_title":"Designing Documents with LaTeX","guide_url":"https://libguides.library.nd.edu/designing-documents-latex","library_name":""},
+  {"slug":"wisconsin","institution":"University of Wisconsin-Madison","guide_title":"LaTeX Guide","guide_url":"https://researchguides.library.wisc.edu/latex","library_name":""}
+]
