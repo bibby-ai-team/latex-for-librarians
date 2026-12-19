@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaTeX for your library | Bibby</title>
+<meta name="description" content="A free kit for librarians: what LaTeX is, why students ask for it, free tools with no account, templates that compile, a paste-ready guide section and a 90-minute workshop kit.">
+<style>
+.tl{--paper:#f3f1e7;--card:#fdfaf5;--ink:#161f1b;--soft:#616c67;--forest:#1e5d4e;--teal:#2d7a6e;--rule:#161f1b1f;--rule2:#161f1b12;
+  background:var(--paper);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;line-height:1.6}
+.tl *{box-sizing:border-box}
+.tl .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+.tl .hero{padding:64px 0 40px;border-bottom:1px solid var(--rule)}
+.tl .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0 0 14px}
+.tl h1{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 16px;letter-spacing:-.01em}
+.tl .lede{font-size:19px;color:var(--soft);max-width:640px;margin:0 0 24px}
+.tl .cta{display:flex;gap:12px;flex-wrap:wrap}
+.tl a.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;padding:11px 18px;border-radius:4px;border:1px solid var(--forest)}
+.tl a.btn.solid{background:var(--forest);color:#fdfaf5}
+.tl a.btn.ghost{color:var(--forest);background:transparent}
+.tl section{padding:44px 0;border-bottom:1px solid var(--rule2)}
+.tl h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:26px;margin:0 0 12px;letter-spacing:-.01em}
+.tl h3{font-size:17px;margin:22px 0 8px}
+.tl p{margin:0 0 14px}
+.tl ul{margin:0 0 16px;padding-left:22px}
+.tl li{margin:0 0 7px}
+.tl a{color:var(--forest)}
+.tl .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tl .card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:16px 18px}
+.tl .card h3{margin:0 0 6px;font-size:16px}
+.tl .card p{margin:0;font-size:15px;color:var(--soft)}
+.tl .block{background:var(--card);border:1px solid var(--rule);border-radius:6px;margin:0 0 18px;overflow:hidden}
+.tl .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--rule);background:#faf7f0}
+.tl .bar strong{font-size:14px}
+.tl button.copy{font:inherit;font-size:13px;font-weight:600;color:#fdfaf5;background:var(--forest);border:0;border-radius:4px;padding:7px 12px;cursor:pointer}
+.tl button.copy.done{background:var(--teal)}
+.tl .body{padding:16px 18px 8px}
+.tl details{margin:0 0 12px}
+.tl summary{cursor:pointer;font-size:13px;color:var(--soft)}
+.tl pre{background:#161f1b;color:#eef3f0;padding:14px;border-radius:4px;overflow:auto;font-size:13px;line-height:1.5;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl pre.light{background:#f5f1e8;color:var(--ink);border:1px solid var(--rule)}
+.tl .small{font-size:14px;color:var(--soft)}
+.tl footer{padding:34px 0 56px;font-size:14px;color:var(--soft)}
+@media (max-width:700px){.tl .grid{grid-template-columns:1fr}.tl .hero{padding:44px 0 30px}}
+</style>
+</head>
+<body>
+<div class="tl">
+  <div class="wrap hero">
+    <p class="eyebrow">For librarians</p>
+    <h1>LaTeX support your students can actually use</h1>
+    <p class="lede">What LaTeX is, why students ask for it at the desk, and a section you can paste into your own guide in a minute. Everything here is free, needs no account, and is yours to reuse.</p>
+    <div class="cta">
+      <a class="btn solid" href="#blocks">Get the paste-ready section</a>
+      <a class="btn ghost" href="https://bibby-ai-team.github.io/latex-for-librarians/workshop.html">Run the workshop</a>
+    </div>
+  </div>
+
+  <section><div class="wrap">
+    <h2>Why students ask for LaTeX</h2>
+    <ul>
+      <li><strong>Thesis rules.</strong> Graduate schools publish format handbooks with fixed margins, caption styles and page numbering. A template enforces them; memory does not.</li>
+      <li><strong>Journal and conference submissions.</strong> A large share of STEM journals and conferences accept, and many require, LaTeX. Students meet the template days before a deadline.</li>
+      <li><strong>Long documents.</strong> Numbering, cross-references, a table of contents and a bibliography that rebuild themselves.</li>
+      <li><strong>Equations.</strong> Anything past a square root is faster to write in LaTeX, and it looks right.</li>
+      <li><strong>Cost.</strong> The software is free, and a browser editor has a free plan. No purchase is a barrier.</li>
+    </ul>
+    <p class="small">One honest caveat to give students: LaTeX has a learning curve of a few hours, and collaborative editing is weaker than in a word processor. It is for documents that need to be right and long.</p>
+  </div></section>
+
+  <section id="blocks"><div class="wrap">
+    <h2>Paste-ready sections for your guide</h2>
+    <p>Each block is self-contained: headings, short descriptions and links, with no styling that will fight your guide's theme. Copy the HTML into a rich-text box switched to HTML source, or use the plain-text version and re-link the words.</p>
+      <div class="block">
+        <div class="bar"><strong>Getting started with LaTeX</strong><button class="copy" data-copy="b1">Copy HTML</button></div>
+        <div class="body">
+          <h2>Getting started with LaTeX</h2>
+<p>LaTeX is a free typesetting system used across the sciences for theses, journal articles and any document with heavy maths or citations. You write in plain text and compile to a PDF.</p>
+<ul>
+  <li><a href="https://www.learnlatex.org/">Learn LaTeX</a> &ndash; a free course, start here.</li>
+  <li><a href="https://www.latex-project.org/help/documentation/">LaTeX Project documentation</a> &ndash; the official reference.</li>
+  <li><a href="https://en.wikibooks.org/wiki/LaTeX">The LaTeX Wikibook</a> &ndash; a free book you can browse by topic.</li>
+  <li><a href="https://tex.stackexchange.com/">TeX Stack Exchange</a> &ndash; ask about an error message.</li>
+</ul>
+          <details><summary>HTML to paste</summary><pre id="b1">&lt;h2&gt;Getting started with LaTeX&lt;/h2&gt;
+&lt;p&gt;LaTeX is a free typesetting system used across the sciences for theses, journal articles and any document with heavy maths or citations. You write in plain text and compile to a PDF.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="https://www.learnlatex.org/"&gt;Learn LaTeX&lt;/a&gt; &amp;ndash; a free course, start here.&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://www.latex-project.org/help/documentation/"&gt;LaTeX Project documentation&lt;/a&gt; &amp;ndash; the official reference.&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://en.wikibooks.org/wiki/LaTeX"&gt;The LaTeX Wikibook&lt;/a&gt; &amp;ndash; a free book you can browse by topic.&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://tex.stackexchange.com/"&gt;TeX Stack Exchange&lt;/a&gt; &amp;ndash; ask about an error message.&lt;/li&gt;
+&lt;/ul&gt;</pre></details>
+          <details><summary>Plain text version</summary><pre class="light">Getting started with LaTeX
+
+LaTeX is a free typesetting system used across the sciences for theses, journal articles and any document with heavy maths or citations. You write in plain text and compile to a PDF.
+
+- Learn LaTeX (a free course, start here): https://www.learnlatex.org/
+- LaTeX Project documentation: https://www.latex-project.org/help/documentation/
+- The LaTeX Wikibook: https://en.wikibooks.org/wiki/LaTeX
+- TeX Stack Exchange: https://tex.stackexchange.com/</pre></details>
+        </div>
+      </div>
+      <div class="block">
+        <div class="bar"><strong>Free LaTeX tools, no account needed</strong><button class="copy" data-copy="b2">Copy HTML</button></div>
+        <div class="body">
+          <h2>Free LaTeX tools, no account needed</h2>
+<p>These run in the browser, need no sign-up, and nothing is uploaded to a server.</p>
+<ul>
+  <li><a href="https://bibby-ai-team.github.io/bibtex-validator/">BibTeX validator</a> &ndash; find the errors in a .bib file that stop a document compiling.</li>
+  <li><a href="https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html">DOI to BibTeX</a> &ndash; turn a DOI into a reference entry.</li>
+  <li><a href="https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html">LaTeX table generator</a> &ndash; build a table and copy the code.</li>
+  <li><a href="https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html">BibTeX to CSV</a> &ndash; turn a .bib file into a spreadsheet.</li>
+</ul>
+<p><em>These four tools are made by the Bibby AI team and are free to use.</em></p>
+          <details><summary>HTML to paste</summary><pre id="b2">&lt;h2&gt;Free LaTeX tools, no account needed&lt;/h2&gt;
+&lt;p&gt;These run in the browser, need no sign-up, and nothing is uploaded to a server.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="https://bibby-ai-team.github.io/bibtex-validator/"&gt;BibTeX validator&lt;/a&gt; &amp;ndash; find the errors in a .bib file that stop a document compiling.&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html"&gt;DOI to BibTeX&lt;/a&gt; &amp;ndash; turn a DOI into a reference entry.&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html"&gt;LaTeX table generator&lt;/a&gt; &amp;ndash; build a table and copy the code.&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html"&gt;BibTeX to CSV&lt;/a&gt; &amp;ndash; turn a .bib file into a spreadsheet.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;em&gt;These four tools are made by the Bibby AI team and are free to use.&lt;/em&gt;&lt;/p&gt;</pre></details>
+          <details><summary>Plain text version</summary><pre class="light">Free LaTeX tools, no account needed
+
+These run in the browser, need no sign-up, and nothing is uploaded to a server.
+
+- BibTeX validator: https://bibby-ai-team.github.io/bibtex-validator/
+- DOI to BibTeX: https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html
+- LaTeX table generator: https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html
+- BibTeX to CSV: https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html
+
+These four tools are made by the Bibby AI team and are free to use.</pre></details>
+        </div>
+      </div>
+      <div class="block">
+        <div class="bar"><strong>Thesis and dissertation formatting</strong><button class="copy" data-copy="b3">Copy HTML</button></div>
+        <div class="body">
+          <h2>Thesis and dissertation formatting in LaTeX</h2>
+<p>If your graduate school publishes a format handbook, check whether a LaTeX template already exists for it before formatting by hand. A template enforces margins, caption styles and page numbering for you.</p>
+<ul>
+  <li><a href="https://ctan.org/">CTAN</a> &ndash; the archive of LaTeX packages and classes, including university thesis classes.</li>
+  <li><a href="https://bibby-ai-team.github.io/latex-for-librarians/files/article-starter.tex">Our article starter</a> and <a href="https://bibby-ai-team.github.io/latex-for-librarians/files/thesis-chapter.tex">thesis chapter starter</a> &ndash; both compile as supplied.</li>
+  <li><a href="https://www.latex-project.org/help/documentation/">LaTeX Project documentation</a> &ndash; structure, front matter and references.</li>
+</ul>
+          <details><summary>HTML to paste</summary><pre id="b3">&lt;h2&gt;Thesis and dissertation formatting in LaTeX&lt;/h2&gt;
+&lt;p&gt;If your graduate school publishes a format handbook, check whether a LaTeX template already exists for it before formatting by hand. A template enforces margins, caption styles and page numbering for you.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="https://ctan.org/"&gt;CTAN&lt;/a&gt; &amp;ndash; the archive of LaTeX packages and classes, including university thesis classes.&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://bibby-ai-team.github.io/latex-for-librarians/files/article-starter.tex"&gt;Our article starter&lt;/a&gt; and &lt;a href="https://bibby-ai-team.github.io/latex-for-librarians/files/thesis-chapter.tex"&gt;thesis chapter starter&lt;/a&gt; &amp;ndash; both compile as supplied.&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://www.latex-project.org/help/documentation/"&gt;LaTeX Project documentation&lt;/a&gt; &amp;ndash; structure, front matter and references.&lt;/li&gt;
+&lt;/ul&gt;</pre></details>
+          <details><summary>Plain text version</summary><pre class="light">Thesis and dissertation formatting in LaTeX
+
+If your graduate school publishes a format handbook, check whether a LaTeX template already exists for it before formatting by hand. A template enforces margins, caption styles and page numbering for you.
+
+- CTAN, the archive of LaTeX packages and classes: https://ctan.org/
+- Our article starter: https://bibby-ai-team.github.io/latex-for-librarians/files/article-starter.tex
+- Our thesis chapter starter: https://bibby-ai-team.github.io/latex-for-librarians/files/thesis-chapter.tex
+- LaTeX Project documentation: https://www.latex-project.org/help/documentation/</pre></details>
+        </div>
+      </div>
+      <div class="block">
+        <div class="bar"><strong>Workshop announcement</strong><button class="copy" data-copy="b4">Copy HTML</button></div>
+        <div class="body">
+          <h2>Workshop: your first LaTeX document</h2>
+<p><strong>When:</strong> [date, time] &nbsp; <strong>Where:</strong> [room or online link] &nbsp; <strong>Bring:</strong> a laptop, or use one of ours.</p>
+<p>A 90-minute hands-on session. You will write and compile a real document, add a table, an equation and a reference list, and leave with a template and a one-page handout. No experience needed, nothing to install.</p>
+<p>Free. <a href="[sign-up link]">Sign up</a>, or just come.</p>
+          <details><summary>HTML to paste</summary><pre id="b4">&lt;h2&gt;Workshop: your first LaTeX document&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;When:&lt;/strong&gt; [date, time] &amp;nbsp; &lt;strong&gt;Where:&lt;/strong&gt; [room or online link] &amp;nbsp; &lt;strong&gt;Bring:&lt;/strong&gt; a laptop, or use one of ours.&lt;/p&gt;
+&lt;p&gt;A 90-minute hands-on session. You will write and compile a real document, add a table, an equation and a reference list, and leave with a template and a one-page handout. No experience needed, nothing to install.&lt;/p&gt;
+&lt;p&gt;Free. &lt;a href="[sign-up link]"&gt;Sign up&lt;/a&gt;, or just come.&lt;/p&gt;</pre></details>
+          <details><summary>Plain text version</summary><pre class="light">Workshop: your first LaTeX document
+
+When: [date, time]   Where: [room or online link]   Bring: a laptop, or use one of ours.
+
+A 90-minute hands-on session. You will write and compile a real document, add a table, an equation and a reference list, and leave with a template and a one-page handout. No experience needed, nothing to install.
+
+Free. Sign up: [sign-up link]</pre></details>
+        </div>
+      </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>Free tools, no account, nothing uploaded</h2>
+    <div class="grid">
+        <div class="card"><h3><a href="https://bibby-ai-team.github.io/bibtex-validator/">BibTeX validator</a></h3><p>Find the errors in a .bib file that stop a document compiling.</p></div>
+        <div class="card"><h3><a href="https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html">DOI to BibTeX</a></h3><p>Turn a DOI into a reference entry you can paste.</p></div>
+        <div class="card"><h3><a href="https://bibby-ai-team.github.io/bibtex-validator/latex-table-generator.html">LaTeX table generator</a></h3><p>Build a table in a grid or paste a CSV, copy the code.</p></div>
+        <div class="card"><h3><a href="https://bibby-ai-team.github.io/bibtex-validator/bibtex-to-csv.html">BibTeX to CSV</a></h3><p>Turn a .bib file into a spreadsheet for a reading list or audit.</p></div>
+    </div>
+    <p class="small" style="margin-top:14px">Made by the Bibby AI team; free to use.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>Templates that compile</h2>
+    <p>Small, plain starters rather than elaborate ones: a student can compile them on the first try, then grow them. Each was compiled with pdfLaTeX before publication.</p>
+    <ul>
+      <li><a href="https://bibby-ai-team.github.io/latex-for-librarians/files/article-starter.tex">Article starter</a> &ndash; title, abstract, section, equation, table, figure placeholder.</li>
+      <li><a href="https://bibby-ai-team.github.io/latex-for-librarians/files/thesis-chapter.tex">Thesis chapter</a> &ndash; numbered sections, cross-references, a bibliography.</li>
+      <li><a href="https://bibby-ai-team.github.io/latex-for-librarians/files/table-example.tex">Three table patterns</a> &ndash; simple, wide, and with a note.</li>
+      <li><a href="https://bibby-ai-team.github.io/latex-for-librarians/files/references.bib">References file</a> &ndash; four entries for practising citations.</li>
+    </ul>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>Run a 90-minute workshop yourself</h2>
+    <p>A timed outline, four exercises that work, a troubleshooting table, a slide outline and a printable handout. You do not need to know LaTeX beforehand: the outline says what to do at each step, and every exercise has an expected result.</p>
+    <p><a class="btn ghost" href="https://bibby-ai-team.github.io/latex-for-librarians/workshop.html">Open the workshop kit</a></p>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>Written for a specific university</h2>
+    <p>If your institution already runs a LaTeX guide, there may be a version of these blocks written for it, naming the library and its students.</p>
+    <p><a href="https://bibby-ai-team.github.io/latex-for-librarians/universities/">See the university packs</a></p>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>About this page</h2>
+    <p>This kit is made and maintained by the Bibby AI team. Bibby is a LaTeX editor for researchers; the tools and materials linked here are free and need no account. Free to copy, adapt and republish, with no attribution required.</p>
+    <p class="small">Last updated: 19 December 2026.</p>
+  </div></section>
+
+  <footer><div class="wrap">
+    <p>Made by the Bibby AI team. Free to reuse.</p>
+  </div></footer>
+</div>
+<script>
+document.querySelectorAll('.tl button.copy').forEach(function(b){
+  b.addEventListener('click', function(){
+    var el=document.getElementById(b.dataset.copy); if(!el) return;
+    function done(){ b.textContent='Copied'; b.classList.add('done'); setTimeout(function(){ b.textContent='Copy HTML'; b.classList.remove('done'); },1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(el.textContent).then(done, function(){ sel(el,done); }); } else { sel(el,done); }
+  });
+});
+function sel(el,done){ var r=document.createRange(); r.selectNodeContents(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); try{ document.execCommand('copy'); done(); }catch(e){ alert('Select the text and press Ctrl+C (or Cmd+C).'); } }
+</script>
+</body>
+</html>
