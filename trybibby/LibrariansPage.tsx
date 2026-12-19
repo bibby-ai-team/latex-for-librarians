@@ -8,8 +8,8 @@ import { useState } from "react";
 const BLOCKS = [
   {
     "title": "Getting started with LaTeX",
-    "html": "<h2>Getting started with LaTeX</h2>\n<p>LaTeX is a free typesetting system used across the sciences for theses, journal articles and any document with heavy maths or citations. You write in plain text and compile to a PDF.</p>\n<ul>\n  <li><a href=\"https://www.learnlatex.org/\">Learn LaTeX</a> &ndash; a free course, start here.</li>\n  <li><a href=\"https://www.latex-project.org/help/documentation/\">LaTeX Project documentation</a> &ndash; the official reference.</li>\n  <li><a href=\"https://en.wikibooks.org/wiki/LaTeX\">The LaTeX Wikibook</a> &ndash; a free book you can browse by topic.</li>\n  <li><a href=\"https://tex.stackexchange.com/\">TeX Stack Exchange</a> &ndash; ask about an error message.</li>\n</ul>",
-    "text": "Getting started with LaTeX\n\nLaTeX is a free typesetting system used across the sciences for theses, journal articles and any document with heavy maths or citations. You write in plain text and compile to a PDF.\n\n- Learn LaTeX (a free course, start here): https://www.learnlatex.org/\n- LaTeX Project documentation: https://www.latex-project.org/help/documentation/\n- The LaTeX Wikibook: https://en.wikibooks.org/wiki/LaTeX\n- TeX Stack Exchange: https://tex.stackexchange.com/"
+    "html": "<h2>Getting started with LaTeX</h2>\n<p>LaTeX is a free typesetting system used across the sciences for theses, journal articles and any document with heavy maths or citations. You write in plain text and compile to a PDF.</p>\n<ul>\n  <li><a href=\"https://trybibby.com/learn\">LaTeX documentation and tutorials</a> &ndash; a free course and reference, start here.</li>\n  <li><a href=\"https://trybibby.com/latex/templates\">LaTeX templates</a> &ndash; journal, conference and thesis templates, free to use.</li>\n  <li><a href=\"https://www.latex-project.org/help/documentation/\">LaTeX Project documentation</a> &ndash; the official reference.</li>\n  <li><a href=\"https://en.wikibooks.org/wiki/LaTeX\">The LaTeX Wikibook</a> &ndash; a free book you can browse by topic.</li>\n  <li><a href=\"https://tex.stackexchange.com/\">TeX Stack Exchange</a> &ndash; ask about an error message.</li>\n</ul>\n<p><em>The course and template links are made by the Bibby AI team and are free to use.</em></p>",
+    "text": "Getting started with LaTeX\n\nLaTeX is a free typesetting system used across the sciences for theses, journal articles and any document with heavy maths or citations. You write in plain text and compile to a PDF.\n\n- LaTeX documentation and tutorials (a free course, start here): https://trybibby.com/learn\n- LaTeX templates (journal, conference and thesis): https://trybibby.com/latex/templates\n- LaTeX Project documentation: https://www.latex-project.org/help/documentation/\n- The LaTeX Wikibook: https://en.wikibooks.org/wiki/LaTeX\n- TeX Stack Exchange: https://tex.stackexchange.com/"
   },
   {
     "title": "Free LaTeX tools, no account needed",
@@ -92,6 +92,12 @@ const css = `
 .tl footer{padding:34px 0 56px;font-size:14px;color:var(--soft)}
 @media (max-width:700px){.tl .grid{grid-template-columns:1fr}.tl .hero{padding:44px 0 30px}}
 `;
+
+export const metadata = {
+  title: "LaTeX for your library | Bibby",
+  description:
+    "A free kit for librarians: what LaTeX is, why students ask for it, free tools with no account, templates that compile, a paste-ready guide section and a 90-minute workshop kit.",
+};
 
 function CopyButton({ id }: { id: string }) {
   const [done, setDone] = useState(false);
