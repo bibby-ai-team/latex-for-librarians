@@ -1,0 +1,97 @@
+% cheat-sheet.tex
+% A one-page LaTeX cheat sheet for library handouts.
+% Compile: pdflatex cheat-sheet.tex  (no bibliography, no external files)
+% Two explicit columns so no section is ever split across a column break.
+
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{tabularx}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\newcommand{\cmd}[1]{\texttt{\small #1}}
+\newcommand{\sect}[1]{\vspace{7pt}{\bfseries\small #1}\\[-3pt]\rule{\linewidth}{0.4pt}\vspace{2pt}}
+
+\begin{document}
+
+{\LARGE\bfseries LaTeX cheat sheet}\\[2pt]
+{\small One page to keep beside you. Compiled with pdfLaTeX.}\\[4pt]
+
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+
+\sect{The shape of every document}
+\cmd{\textbackslash documentclass\{article\}}\\
+\cmd{\textbackslash usepackage\{amsmath\}}\\
+\cmd{\textbackslash begin\{document\}}\\
+\cmd{Hello.}\\
+\cmd{\textbackslash end\{document\}}\\[3pt]
+Packages go in the preamble, before \cmd{\textbackslash begin\{document\}}.
+
+\sect{Headings}
+\cmd{\textbackslash section\{...\}}\\
+\cmd{\textbackslash subsection\{...\}}\\
+\cmd{\textbackslash subsubsection\{...\}}\\
+\cmd{\textbackslash paragraph\{...\}}\\
+In \cmd{report} or \cmd{book}, start with \cmd{\textbackslash chapter\{...\}}.
+
+\sect{Text}
+\cmd{\textbackslash textbf\{bold\}} \quad \cmd{\textbackslash textit\{italic\}}\\
+\cmd{\textbackslash emph\{emphasis\}} \quad \cmd{\textbackslash underline\{...\}}\\
+\cmd{\textbackslash texttt\{code\}} \quad \cmd{\textbackslash textsc\{Small caps\}}\\
+\cmd{\textbackslash footnote\{...\}} \quad \cmd{\textbackslash newline}\\[3pt]
+A blank line starts a new paragraph. A single line break does nothing.
+
+\sect{Lists}
+\cmd{\textbackslash begin\{itemize\}} \cmd{\textbackslash item ...} \cmd{\textbackslash end\{itemize\}}\\
+\cmd{\textbackslash begin\{enumerate\}} for numbered lists. Nest lists inside an \cmd{\textbackslash item}.
+
+\sect{Maths}
+Inline: \cmd{\$E=mc\^{}2\$}\\
+Displayed and numbered: \cmd{\textbackslash begin\{equation\}} \cmd{...} \cmd{\textbackslash end\{equation\}}\\
+Symbols: \cmd{\textbackslash alpha}, \cmd{\textbackslash sum\_\{i=1\}\^{}n}, \cmd{\textbackslash frac\{a\}\{b\}}, \cmd{\textbackslash sqrt\{x\}}\\
+Align several lines with the \cmd{align} environment.
+
+\sect{Tables}
+\cmd{\textbackslash begin\{tabular\}\{lcr\}}\\
+\cmd{a \& b \& c \textbackslash\textbackslash}\\
+\cmd{\textbackslash end\{tabular\}}\\[3pt]
+\cmd{l} left, \cmd{c} centre, \cmd{r} right, \cmd{|} a vertical rule. Wrap it in a \cmd{table} environment to add \cmd{\textbackslash caption\{...\}}.
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+
+\sect{Figures}
+\cmd{\textbackslash begin\{figure\}[htbp]}\\
+\cmd{\textbackslash centering}\\
+\cmd{\textbackslash includegraphics[width=\textbackslash linewidth]\{file.png\}}\\
+\cmd{\textbackslash caption\{...\}}\\
+\cmd{\textbackslash end\{figure\}}\\[3pt]
+\cmd{[htbp]} asks for here, top, bottom, page. LaTeX decides, and it may move the figure.
+
+\sect{Labels and references}
+\cmd{\textbackslash label\{sec:methods\}} next to a heading, \cmd{\textbackslash ref\{sec:methods\}} prints the number. Compile twice and \cmd{??} becomes a number.
+
+\sect{Citations}
+Put entries in \cmd{references.bib}, then:\\
+\cmd{\textbackslash cite\{knuth1984\}}\\
+\cmd{\textbackslash bibliographystyle\{plain\}}\\
+\cmd{\textbackslash bibliography\{references\}}\\[3pt]
+Compile order: \cmd{pdflatex}, \cmd{bibtex}, \cmd{pdflatex}, \cmd{pdflatex}.
+
+\sect{The five errors beginners hit}
+\cmd{Missing \$ inserted} --- a maths symbol outside maths.\\
+\cmd{Undefined control sequence} --- a misspelled command or a missing package.\\
+\cmd{File not found} --- check the filename and extension.\\
+\cmd{??} where a number should be --- compile again.\\
+\cmd{Citation undefined} --- run the bibliography step, then compile twice.
+
+\sect{Where to get help}
+Free course and reference: trybibby.com/learn\\
+Official documentation: latex-project.org\\
+Free book: en.wikibooks.org/wiki/LaTeX\\
+Questions: tex.stackexchange.com
+
+\end{minipage}
+
+\end{document}
