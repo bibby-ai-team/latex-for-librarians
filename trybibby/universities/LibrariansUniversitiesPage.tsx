@@ -79,7 +79,7 @@ function packBlocks(name: string, country: string) {
   <li><a href="https://tex.stackexchange.com/">TeX Stack Exchange</a> &ndash; ask about an error message.</li>
   <li>Free browser tools, no account: <a href="https://trybibby.com/bibtex-validator">BibTeX validator</a>, <a href="https://trybibby.com/bibliography-checker">Bibliography checker</a>, <a href="https://trybibby.com/table-generator-latex">LaTeX table generator</a>, <a href="https://trybibby.com/latex-to-word">LaTeX to Word converter</a>, <a href="https://trybibby.com/journal-spec">Journal figure checker</a>, <a href="https://trybibby.com/ai-detector">AI detector</a>, <a href="https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html">DOI to BibTeX</a>, and <a href="https://trybibby.com/free-latex-tools">all 57 free tools</a>.</li>
   <li>Inside the editor, with an account: <a href="https://trybibby.com/academic-diagrams">academic diagrams</a> and <a href="https://trybibby.com/citation-search">citation search</a>.</li>
-  <li><a href="${KIT}/workshop.html">A 90-minute workshop kit</a> and <a href="${KIT}/files/workshop-handout.md">a one-page handout</a>.</li>
+  <li><a href="${KIT}/workshop.html">A 90-minute workshop kit</a>, <a href="${KIT}/files/workshop-handout.md">a one-page handout</a> and <a href="${KIT}/files/cheat-sheet.pdf">a printable cheat sheet</a>.</li>
 </ul>
 <p><em>Some of these tools and materials are made by the Bibby AI team and are free to use.</em></p>`;
 
@@ -94,6 +94,7 @@ LaTeX is a free typesetting system used across the sciences for theses, journal 
 - TeX Stack Exchange: https://tex.stackexchange.com/
 - Free browser tools, no account: BibTeX validator https://trybibby.com/bibtex-validator; Bibliography checker https://trybibby.com/bibliography-checker; LaTeX table generator https://trybibby.com/table-generator-latex; LaTeX to Word converter https://trybibby.com/latex-to-word; Journal figure checker https://trybibby.com/journal-spec; AI detector https://trybibby.com/ai-detector; DOI to BibTeX https://bibby-ai-team.github.io/bibtex-validator/doi-to-bibtex.html; all 57 free tools https://trybibby.com/free-latex-tools
 - A 90-minute workshop kit: ${KIT}/workshop.html
+- A printable cheat sheet: ${KIT}/files/cheat-sheet.pdf
 
 Some of these tools and materials are made by the Bibby AI team and are free to use.`;
 
