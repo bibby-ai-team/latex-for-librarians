@@ -22,6 +22,8 @@ Everything here is free to copy, adapt and republish. No attribution required.
 | `files/thesis-chapter.tex` | A chapter-style document with numbered sections, cross-references and a bibliography. Compiles as supplied. |
 | `files/table-example.tex` | Three table patterns: a simple table, a wide table that fits the text width, and a table with a note. Compiles as supplied. |
 | `files/references.bib` | Four bibliography entries for the citation exercise. |
+| `files/cheat-sheet.tex` | A one-page LaTeX cheat sheet: document shape, headings, maths, tables, figures, citations, the five errors beginners hit. Compiles as supplied. |
+| `files/cheat-sheet.pdf` | The compiled cheat sheet, ready to print. |
 | `files/workshop-handout.md` | The one-page handout as plain text, for printing or pasting into a document. |
 | `files/slide-outline.md` | The twelve-slide outline as plain text. |
 | `files/libguide-blocks.html` | All four paste-ready blocks as HTML in one file, separated by comments. |
