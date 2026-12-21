@@ -1,0 +1,54 @@
+% desk-guide.tex
+% A one-page decision sheet for a library service desk.
+% Compile: pdflatex desk-guide.tex
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage{tabularx}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\q}[1]{\vspace{7pt}{\bfseries #1}\\[-3pt]\rule{\linewidth}{0.4pt}\vspace{2pt}}
+
+\begin{document}
+
+{\LARGE\bfseries At the desk: is LaTeX the right tool?}\\[2pt]
+{\small Five questions, one page. Print it and keep it at the service desk.}
+
+\q{1. Is it long, or does it have to match a format?}
+\textbf{Yes} if it is a thesis, a journal or conference submission, a report with numbered chapters, or anything with a format handbook behind it. \textbf{No} for a two-page memo, a letter, or a CV: a word processor is faster and nobody will thank you.
+
+\q{2. Does it need equations, or many cross-references?}
+\textbf{Yes} is a strong case for LaTeX: numbered equations, symbols, and references that renumber themselves. \textbf{No} changes nothing on its own; go back to question 1.
+
+\q{3. Does the publisher or the graduate school provide a template?}
+\textbf{Yes} means start there, not from a blank file. Point the student at the official class file or the institution's template, then at the free course. \textbf{No} means the student writes the structure, which is slower but still fine.
+
+\q{4. Is there time to learn it?}
+A first document takes an afternoon, not a week. If the deadline is in two days and the document is nearly finished in Word, finishing in Word is the right call. Say so plainly; it is not a failure to switch.
+
+\q{5. Will they need to collaborate with track changes?}
+\textbf{Yes} is the honest weak spot. Word or a shared document is better for co-authors who edit in comments. LaTeX suits co-authors who all use it, and version control.
+
+\q{What to hand them, in this order}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+1. & A free course and reference: trybibby.com/learn \\
+2. & Templates for journals, conferences and theses: trybibby.com/latex/templates \\
+3. & Our starter files: an article, a thesis chapter, three table patterns \\
+4. & The one-page cheat sheet, printed \\
+5. & Where to ask: tex.stackexchange.com \\
+\end{tabularx}
+
+\q{Three things not to promise}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+-- & That it is quick to learn. It is a few hours to a first document, and longer to be comfortable. \\
+-- & That it fixes bad writing. It fixes numbering and layout, not argument. \\
+-- & That collaboration is easy. It is not, compared with a word processor. \\
+\end{tabularx}
+
+\q{If they get stuck in the first ten minutes}
+The five errors beginners hit are on the cheat sheet: \texttt{Missing \$ inserted}, \texttt{Undefined control sequence}, \texttt{File not found}, \texttt{??} instead of a number, and \texttt{Citation undefined}. Read the first error, not the last, and look a line or two above the line number.
+
+\vspace{4pt}
+{\footnotesize Made by the Bibby AI team. Free to reuse. Free tools and the workshop kit: bibby-ai-team.github.io/latex-for-librarians}
+
+\end{document}
