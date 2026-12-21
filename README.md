@@ -24,6 +24,8 @@ Everything here is free to copy, adapt and republish. No attribution required.
 | `files/references.bib` | Four bibliography entries for the citation exercise. |
 | `files/cheat-sheet.tex` | A one-page LaTeX cheat sheet: document shape, headings, maths, tables, figures, citations, the five errors beginners hit. Compiles as supplied. |
 | `files/cheat-sheet.pdf` | The compiled cheat sheet, ready to print. |
+| `files/desk-guide.tex` | One page for the service desk: five questions that decide whether LaTeX is the right tool. Compiles as supplied. |
+| `files/desk-guide.pdf` | The compiled desk guide, ready to print. |
 | `files/workshop-handout.md` | The one-page handout as plain text, for printing or pasting into a document. |
 | `files/slide-outline.md` | The twelve-slide outline as plain text. |
 | `files/libguide-blocks.html` | All four paste-ready blocks as HTML in one file, separated by comments. |
