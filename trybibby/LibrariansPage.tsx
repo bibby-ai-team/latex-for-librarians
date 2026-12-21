@@ -248,6 +248,7 @@ export default function LibrariansPage() {
               <li><a href={`${KIT}/files/table-example.tex`}>Three table patterns</a> &ndash; simple, wide, and with a note.</li>
               <li><a href={`${KIT}/files/references.bib`}>References file</a> &ndash; four entries for practising citations.</li>
               <li><a href={`${KIT}/files/cheat-sheet.pdf`}>One-page cheat sheet</a> &ndash; print it for a workshop, or hand it out at the desk (source: <a href={`${KIT}/files/cheat-sheet.tex`}>.tex</a>).</li>
+              <li><a href={`${KIT}/files/desk-guide.pdf`}>One-page desk guide</a> &ndash; five questions that decide whether LaTeX is the right tool (source: <a href={`${KIT}/files/desk-guide.tex`}>.tex</a>).</li>
             </ul>
           </div>
         </section>
